@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "cat \"${CLAUDE_PLUGIN_ROOT}\"/hooks/deslop-directive.md"
+            "command": "sed \"s|@SKILL_PATH@|${CLAUDE_PLUGIN_ROOT}/skills/ai-deslop/SKILL.md|\" \"${CLAUDE_PLUGIN_ROOT}\"/hooks/deslop-directive.md"
           }
         ]
       }

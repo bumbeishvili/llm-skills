@@ -62,7 +62,7 @@ Strip the AI tells from prose — numbers you measured, claims a reader can chec
 npx degit bumbeishvili/claude-skills/plugins/ai-deslop/skills/ai-deslop .claude/skills/ai-deslop
 ```
 
-Style is an attribute of every task, not a task itself, so this one will not load on description match. To apply it to every reply, add a line to `AGENTS.md` pointing at `.claude/skills/ai-deslop/SKILL.md`; its [README](plugins/ai-deslop/README.md) has the wording.
+Style applies to every task, so description matching never loads this skill. To apply it to every reply, add a line to `AGENTS.md` pointing at `.claude/skills/ai-deslop/SKILL.md`; its [README](plugins/ai-deslop/README.md) has the wording. For claude.ai chat, paste [`claude-ai-style.md`](plugins/ai-deslop/claude-ai-style.md) into a custom style.
 
 ---
 

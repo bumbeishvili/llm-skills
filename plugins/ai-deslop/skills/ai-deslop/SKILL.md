@@ -29,7 +29,8 @@ Each rule names what to write. The pattern it replaces follows.
 ### Sentences
 
 - **State the claim on its own.** Contrastive scaffolding — "it's not just X, it's Y", "this isn't X, it's Y", "X rather than Y" for rhythm — adds a beat and no content. Contrast earns its place when the rejected option is one a reader would genuinely pick.
-- **End on the point.** A short profound-sounding closer reads as a summary while adding nothing: "A bug you cannot trigger is a bug you cannot verify." Finish on the operational detail, or stop at the previous sentence.
+- **End on the point.** A short profound-sounding closer reads as a summary while adding nothing: "A bug you cannot trigger is a bug you cannot verify." Finish on the operational detail, or stop at the previous sentence. In an explanation, the point can be one literal line naming what the steps add up to; see [Explanations](#explanations).
+- **Answer what was asked.** Rebutting a misconception the reader never raised ("it does not try every answer at once") hands them a wrong idea to process and then discard. Correct a misconception when the reader holds it.
 - **Use `is`.** "Serves as", "stands as", "represents", "marks", "boasts" and "features" inflate a plain statement of fact.
 - **Vary sentence length.** Uniform mid-length sentences produce an even cadence that reads as machine-paced. Put a short sentence after a long one.
 - **Repeat the word.** When a paragraph is about a cache, call it the cache every time. Rotating through synonyms makes a reader check whether the subject changed.
@@ -40,15 +41,31 @@ Each rule names what to write. The pattern it replaces follows.
 - **Prefer the plain word.** Frequent inflations: delve, tapestry, landscape, realm, testament, vibrant, crucial, intricate, robust, showcase, boasts, nestled, "in the heart of", "in today's fast-paced world", "at its core", "the key takeaway".
 - **Cut participle tails.** "…, highlighting the importance of maintainability" appended to a sentence adds significance without information. Make it a claim of its own or delete it.
 - **Commit to the verb.** "Might potentially be able to help" is three hedges wrapped around "helps".
+- **Say it literally.** A metaphor standing in for a direct statement ("this flag has teeth" for "this flag is enforced") makes the reader translate it back and carries connotations you did not choose. When a literal phrase exists, use it.
 
 ### Shape
 
 - **Separate the sentences.** An em dash joining two independent clauses usually wants to be a full stop. One in a paragraph is punctuation; several is a fingerprint.
 - **Bold what a reader scans for** — a term being defined, the key in a list. Bolding for emphasis mid-paragraph reads as mechanical.
-- **Write prose as prose.** A wall of `- **Header:** text` bullets suits a reference table and fails an explanation someone reads once.
+- **Start a chat reply with the answer.** The first sentence carries content: no praise for the question, no restating it, no announcing what follows. Close without offering more help unless you name a specific next step.
+- **Write prose as prose.** A wall of `- **Header:** text` bullets suits a reference table and fails an explanation someone reads once. A process taught step by step follows [Explanations](#explanations).
 - **Sentence case in headings.** Title Case On Every Main Word is a formatting tell.
 - **Use standard list markers.** Emoji bullets, and section titles like "Challenges and Future Directions", signal a template rather than a document.
 - **Stop when the content stops.** Speculative wrap-ups such as "Despite its strengths, challenges remain" are filler in the shape of a conclusion.
+
+## Explanations
+
+For a reply that teaches how something works. The reader keeps earlier steps in mind while reading later ones, so short steps with visible results are easier to follow than paragraphs. A question with a short answer gets the short answer and none of this layout.
+
+- **Answer at the depth asked.** Cover the main path for a capable non-expert. History, edge cases, failure modes and proofs wait for a follow-up unless they change the answer.
+- **Work one concrete example with real values**, so the reader sees each result instead of taking it on trust.
+- **Give each step a bold title on its own line**, then one or two short sentences, then the step's result on its own line. Write the title as plain bold text rather than a markdown list item, so the body lines up under it. When steps run in different places, name the place in parentheses after the title, such as "(server)" or "(browser)".
+- **Put math on LaTeX display lines, one result per line**, in school-level notation unless the reader signals expertise. Words stay outside equations.
+- **Describe an idea in plain words before naming it.** Give the technical name in its own short sentence once the reader will need it again. Keep definitions out of parentheses.
+- **Show what happens, and give the why where the question asks for it.** For a step that is hard to explain, say in one or two sentences what it achieves, and keep that sentence true.
+- **Do each step once.** A result found in one step is used later, not found again.
+- **Use one structure per reply.** Steps for a process, paragraphs for an argument, a table for items compared across the same attributes.
+- **Finish with the result**, then one literal line naming the idea the steps add up to.
 
 ## Calibration
 
@@ -63,7 +80,7 @@ Over-correcting does its own damage:
 
 ## Checking your own draft
 
-You read your own draft as the meaning you intended rather than as the words on the page, so the rules above are easier to state than to apply to yourself. Three checks that work from the author's chair:
+You read your own draft as the meaning you intended rather than as the words on the page, so the rules above are easier to state than to apply to yourself. Four checks that work on your own draft:
 
 - **Drop test for lists.** Read each item alone. An item that says nothing by itself is there for rhythm. "Measured numbers, plain claims, no rhetorical scaffolding" has two concrete items and a third filling the slot; cutting it improves the sentence.
 - **Read the one-line summaries separately from the body.** Taglines, descriptions, commit subjects and table cells compress hardest, and compression invites a rhythmic pattern in place of content. They also read as labels rather than prose, so a careful review of the body passes over them.
