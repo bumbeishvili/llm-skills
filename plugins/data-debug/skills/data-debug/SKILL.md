@@ -38,6 +38,8 @@ A chart's or a figure's card has three parts, in this order (filters and tables 
 
 Every line belongs to one of those three parts. Leave out a line listing which of the sheet's rows were read (the year or region goes in brackets after the column), a line arguing why the calculation is right, definitions of the domain's terms, notes defending a data choice, and hedges such as "unless another is named" or "which is".
 
+Word the lines by the Explanations rules of the ai-deslop skill, where installed: an idea in plain words before its technical name, a literal phrase in place of a metaphor, each step done once. A reply that explains a figure outside the card, such as an answer to where a number came from, follows those rules in full. On the card, the conventions in this file govern where the two differ: `term = how` lines in place of bold step titles, arithmetic signs in plain text in place of LaTeX, and no definitions of the domain's terms.
+
 ### Lines
 
 The overlay lays the card out from each line's shape:
