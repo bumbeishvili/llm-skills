@@ -120,6 +120,18 @@ The tools install once per machine with `bash .claude/skills/accessibility-audit
 
 ---
 
+### [case-study](plugins/case-study/)
+
+A case study page about a finished web project for the agency's own site: copy drafted from the repository, looping recordings of the live product inside laptop and phone frames, and a local HTML preview in the site's own look before anything goes into WordPress.
+
+```bash
+npx degit bumbeishvili/claude-skills/plugins/case-study/skills/case-study .claude/skills/case-study
+```
+
+The recorder needs an ffmpeg with H.264: set `FFMPEG`, or install explainer-video, whose setup brings one.
+
+---
+
 ### As plugins
 
 The repo is also a plugin marketplace, and both agents read the same `.claude-plugin/marketplace.json`. A plugin installed this way is available in every project on the machine, where the installer above writes into one.

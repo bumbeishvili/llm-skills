@@ -1,0 +1,19 @@
+{
+ "expectLayouts": ["hero", "large_text_block", "responsive_image", "content_block", "contact"],
+ "title": "Client | Product",
+ "slug": "client-product",
+ "featuredImage": 0,
+ "clearYoastKeyphrase": true,
+ "fields": [
+  { "layout": 0, "name": "background_image", "kind": "image", "value": 0 },
+  { "layout": 0, "name": "text_color", "kind": "color", "value": "#ffffff" },
+  { "layout": 0, "name": "type", "kind": "text", "value": "Kind of product" },
+  { "layout": 0, "name": "section_h1", "kind": "text", "value": "Client's product" },
+  { "layout": 1, "name": "body", "kind": "wysiwyg", "value": "We partnered with the client to design and build the <a href=\"https://example.com/\">product</a>, …" },
+  { "layout": 2, "name": "image", "kind": "image", "value": 0 },
+  { "layout": 3, "name": "body", "kind": "wysiwyg", "value": "<p>…</p>" }
+ ],
+ "removeLayouts": [],
+ "addLayouts": [{ "type": "responsive_image", "before": 4, "fields": [{ "name": "image", "kind": "image", "value": 0 }] }],
+ "expectAfter": ["hero", "large_text_block", "responsive_image", "content_block", "responsive_image", "contact"]
+}

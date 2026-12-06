@@ -1,0 +1,9 @@
+{
+  "name": "case-study",
+  "description": "Case study pages about finished web projects, for the agency's own site (written for infogr8.com's WordPress case studies). Reads the example page the team likes and drafts the copy in its section order from facts in the repository, with marked gaps where a quote must come from its author. Records silent looping videos of the live product one exact frame at a time, a cursor on a laptop screen and a fingertip on a phone screen, and builds a local HTML preview in the site's own stylesheet, fonts, header and footer, with the recordings inside current laptop and phone frames and motion as the page scrolls. A check reports fonts, sideways scroll, recordings and remaining gaps at desktop and phone widths. WordPress comes last, as a draft, after the preview is approved. Includes the recorder, the page kit, the site-shell and outline scripts, templates, and a playbook with the traps and the WordPress checks.",
+  "author": {
+    "name": "David Bumbeishvili",
+    "email": "me@davidb.dev"
+  },
+  "homepage": "https://github.com/bumbeishvili/claude-skills"
+}

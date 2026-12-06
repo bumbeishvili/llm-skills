@@ -41,6 +41,10 @@
     {
       "name": "accessibility-audit",
       "source": "./plugins/accessibility-audit"
+    },
+    {
+      "name": "case-study",
+      "source": "./plugins/case-study"
     }
   ]
 }

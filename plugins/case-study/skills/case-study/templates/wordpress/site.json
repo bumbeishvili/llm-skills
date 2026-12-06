@@ -1,0 +1,7 @@
+{
+  "admin": "https://example.com/wp-admin/",
+  "port": 9333,
+  "postType": "case-study",
+  "mediaPrefix": "client-product-case-study-",
+  "contentField": "case_study_content"
+}
