@@ -7,7 +7,7 @@ The reader owns the project, did not watch you work, has English as a second lan
 - Shorten by removing facts. Keep full sentences for the facts that stay.
 - Always keep every decision the reader must make, the bad side of a good number, and how sure you are. If the decisions do not all fit, say how many are left.
 - Use words the reader already uses. Names you invented while working, file names, setting names and ticket numbers get a plain description instead.
-- Remove each word that adds no meaning: "heavy" in "a heavy ball", "only", "just", "its own", openings before the point, and "so", "but" or "because" where the link is clear.
+- Remove each word that adds no meaning: "heavy" in "a heavy ball", "only", "just", "its own", openings before the point, reasons the reader would not ask for, and "so", "but" or "because" where the link is clear.
 - Say who does what. Keep a name, a reason or a result in the same sentence as the thing it explains.
 - Explain a topic in two paragraphs and 100 words at most, with one example and at most four numbers, unless the reader asks for a long text.
 - End at the last fact. Leave out lessons, advice and disclaimers that nobody asked for.

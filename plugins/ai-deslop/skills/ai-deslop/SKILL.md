@@ -35,6 +35,7 @@ Drop background, method and extra examples first.
   - "only", "just", "still", "very", "actually", "also"
   - an opening before the point: "You can feel the same thing if you…", "To stay there, it has to…"
   - "so", "but" and "because" between facts whose link is clear. Use one such word in a sentence at most.
+  - a reason the reader would not ask for: "Fuel is 90% of the weight, *because the first fuel burned has to lift the rest*". Give a reason when the reader would ask why, or needs it to decide.
   - a "not" sentence about something the reader never thought, such as "It does not need air to push on"
 - **Say who does what.** "The site sells half of the shares" is clear. "Half is sold under the slice setting" is not.
 - **Use common words, and keep together what belongs together.** A name, a reason or a result goes in the same sentence as the thing it explains: "the broker asks for more cash, which is called a margin call". Start a new sentence for a new idea.
