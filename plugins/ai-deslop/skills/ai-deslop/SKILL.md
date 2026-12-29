@@ -38,7 +38,8 @@ Drop background, method and extra examples first.
   - a reason the reader would not ask for: "Fuel is 90% of the weight, *because the first fuel burned has to lift the rest*". Give a reason when the reader would ask why, or needs it to decide.
   - a "not" sentence about something the reader never thought, such as "It does not need air to push on"
 - **Say who does what.** "The site sells half of the shares" is clear. "Half is sold under the slice setting" is not.
-- **Use common words, and keep together what belongs together.** A name, a reason or a result goes in the same sentence as the thing it explains: "the broker asks for more cash, which is called a margin call". Start a new sentence for a new idea.
+- **Keep each sentence to 15 words or fewer, with one or two actions.** "It drops its empty tanks, starts the next engine and tilts to the side" has three actions, so it becomes two sentences. Use the words a person learns in the first year of English: "gets faster" in place of "accelerates".
+- **Keep together what belongs together, inside that limit.** A name, a reason or a result goes in the same sentence as the thing it explains: "the broker asks for more cash, which is called a margin call". Start a new sentence for a new idea.
 - **Explain a topic in two paragraphs and 100 words at most,** unless the reader asks for a long text. Say how the thing works and what follows from it. Leave out exceptions, other countries, side costs and history. Cases that follow the same rule share a sentence.
 - **Tell a process in the order it happens.** Start at the first event and follow the thing to the end: "When the engines start, …", "After a few minutes, the rocket drops …", "Then the engine stops, and …". Keep these time words, because they carry the order. Put a fact about the thing at the moment where it matters, or leave it out.
 - **Explain a rule with one example, and use as few numbers as it needs.** Use at most four numbers in an explanation, and explain the rest in words. A reader who asked about one calculation gets that calculation in full.
@@ -135,7 +136,8 @@ One of these in a text is fine. Several together are what people notice.
 3. Take out each sentence in turn. If the reader loses nothing, leave it out.
 4. Read what is left as this reader, once. Each sentence has a subject and a verb. Join two sentences when the second only finishes the first.
 5. Go through the text word by word and remove each word that changes nothing.
-6. In an explanation or a post, count the paragraphs, the words and the numbers. Over two paragraphs, 100 words or four numbers, first remove words that add no meaning, then the least needed facts.
+6. Split each sentence that has over 15 words or over two actions.
+7. In an explanation or a post, count the paragraphs, the words and the numbers. Over two paragraphs, 100 words or four numbers, first remove words that add no meaning, then the least needed facts.
 
 A file needs the same check after you write it. Fix every copy of a sentence that appears in several files.
 

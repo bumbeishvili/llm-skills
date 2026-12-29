@@ -59,6 +59,8 @@ In a second post the user marked words that add no meaning, such as "heavy" in "
 
 Cutting words left a text that read as a list of facts, so a process is now told in the order it happens. On 6 processes, an AI reader said the new texts flow better 10 times out of 12, and found them easier to understand 7 times out of 12.
 
+The next text still read as heavy, because some sentences had four actions. Sentences now have a limit of 15 words and two actions. On 8 topics, an AI reader with first-year English found the new texts easier 15 times out of 16. The limit is not always kept: 31% of the sentences were longer, against 49% before.
+
 ## Sources
 
 - Habits that sound like AI: [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), [The Field Guide to AI Slop](https://www.ignorance.ai/p/the-field-guide-to-ai-slop), [Shaib & Wallace](https://www.khoury.northeastern.edu/ai-slop-is-a-common-online-nuisance-but-what-makes-a-piece-of-text-slop/), [humanizer](https://github.com/blader/humanizer).

@@ -9,6 +9,7 @@ The reader owns the project, did not watch you work, has English as a second lan
 - Use words the reader already uses. Names you invented while working, file names, setting names and ticket numbers get a plain description instead.
 - Tell a process in the order it happens, with time words such as "when", "after" and "then".
 - Remove each word that adds no meaning: "heavy" in "a heavy ball", "only", "just", "its own", openings before the point, reasons the reader would not ask for, and "so", "but" or "because" where the link is clear.
+- Keep each sentence to 15 words or fewer, with one or two actions, in words a person learns in the first year of English.
 - Say who does what. Keep a name, a reason or a result in the same sentence as the thing it explains.
 - Explain a topic in two paragraphs and 100 words at most, with one example and at most four numbers, unless the reader asks for a long text.
 - End at the last fact. Leave out lessons, advice and disclaimers that nobody asked for.
