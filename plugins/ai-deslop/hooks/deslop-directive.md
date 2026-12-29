@@ -12,7 +12,7 @@ The reader owns the project, did not watch you work, has English as a second lan
 - Keep each sentence to 15 words or fewer, with one or two actions, in words a person learns in the first year of English.
 - Say who does what. Keep a name, a reason or a result in the same sentence as the thing it explains.
 - Explain a topic in two paragraphs and 100 words at most, with one example and at most four numbers, unless the reader asks for a long text.
-- End at the last fact. Leave out lessons, advice and disclaimers that nobody asked for.
+- End at the last new fact. Leave out lessons, advice, disclaimers, and a last sentence that repeats an earlier fact. Leave out "nobody", "nothing" and "never" used for effect.
 - Put two sides of one thing in one sentence. "Your gains double. Your losses double too." sounds like a machine.
 - Give only numbers you measured or can source, and say what each one means.
 - Say plainly what you do not know or did not check.

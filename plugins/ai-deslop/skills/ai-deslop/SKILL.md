@@ -115,6 +115,8 @@ These rules outrank every other rule here.
 | "It's not X, it's Y" | Y, once |
 | A short second sentence that echoes or turns the first: "Your gains double. Your losses double too." | One sentence that says both |
 | A lesson, advice or a wise line at the end | Stop at the last fact |
+| A last sentence that repeats an earlier fact with more drama: "…and nobody has built such a machine" | Nothing. The earlier sentence said it |
+| "Nobody", "nothing", "no one", "never" for effect | The plain fact: "No quantum computer today is big enough" |
 | A disclaimer nobody asked for: "Not investment advice" | Nothing. If a specific statement is uncertain, say so in that statement |
 | "This is called X" as its own sentence | The name inside the sentence that describes it |
 | A number in every sentence | One example, then words |
