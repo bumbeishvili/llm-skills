@@ -55,6 +55,8 @@ The rules now start from what the reader knows. In a blind test of their first v
 
 The same user then read a post written with these rules and still saw AI in it. They named six habits: a short second sentence that echoes the first, one explanation spread over many paragraphs, a name given in a sentence of its own, too many numbers, advice at the end, and a disclaimer. Rules for these were added the same day. On 8 new topics, an AI checker found 20 of these habits before the change and 1 after it. Six of the 8 texts had 9 paragraphs or more before, and all have 2 now. The chat reply test was not repeated after this change.
 
+In a second post the user marked words that add no meaning, such as "heavy" in "a heavy ball". The skill now has a rule for these words and a limit of 100 words for an explanation. On 8 topics, an AI reader chose the new texts over the earlier ones 14 times out of 16. An AI checker still marked about 7 needless phrases per 100 words, the same as before, so this habit is not solved.
+
 ## Sources
 
 - Habits that sound like AI: [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), [The Field Guide to AI Slop](https://www.ignorance.ai/p/the-field-guide-to-ai-slop), [Shaib & Wallace](https://www.khoury.northeastern.edu/ai-slop-is-a-common-online-nuisance-but-what-makes-a-piece-of-text-slop/), [humanizer](https://github.com/blader/humanizer).

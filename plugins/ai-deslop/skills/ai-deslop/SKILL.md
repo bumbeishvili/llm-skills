@@ -30,9 +30,15 @@ Drop background, method and extra examples first.
 
 - **Shorten by removing facts.** Keep full sentences for the facts that stay. Squeezing the same facts into fewer words makes a text harder to read.
 - **Use words the reader already uses.** While you work you invent names for things, such as "the lead", "a stint" or "the second pass". The reader has never seen them. Describe the thing in plain words. Do the same for file names, setting names, ticket numbers and abbreviations.
+- **Remove each word that adds no meaning.** Try the sentence without the word. If it says the same, use the shorter one. The usual ones:
+  - words the reader assumes: "a *heavy* ball", "carries *its own* oxygen", "burns the fuel *that it has*"
+  - "only", "just", "still", "very", "actually", "also"
+  - an opening before the point: "You can feel the same thing if you…", "To stay there, it has to…"
+  - "so", "but" and "because" between facts whose link is clear. Use one such word in a sentence at most.
+  - a "not" sentence about something the reader never thought, such as "It does not need air to push on"
 - **Say who does what.** "The site sells half of the shares" is clear. "Half is sold under the slice setting" is not.
 - **Use common words, and keep together what belongs together.** A name, a reason or a result goes in the same sentence as the thing it explains: "the broker asks for more cash, which is called a margin call". Start a new sentence for a new idea.
-- **Explain a topic in two paragraphs at most, about 130 words together,** unless the reader asks for a long text. Say how the thing works and what follows from it. Leave out exceptions, other countries, side costs and history. Cases that follow the same rule share a sentence.
+- **Explain a topic in two paragraphs and 100 words at most,** unless the reader asks for a long text. Say how the thing works and what follows from it. Leave out exceptions, other countries, side costs and history. Cases that follow the same rule share a sentence.
 - **Explain a rule with one example, and use as few numbers as it needs.** Use at most four numbers in an explanation, and explain the rest in words. A reader who asked about one calculation gets that calculation in full.
 - **Give each number its meaning:** what was counted, what it is compared with, and if it is good or bad. Put the good and the bad side in the same sentence.
 - **Use the same word for the same thing** in the whole text.
@@ -71,6 +77,12 @@ A post that explains a topic. The first version gives each case its own paragrap
 > Before you borrow, ask your broker how far the price can fall. Not investment advice.
 >
 > After: If you borrow as much as you invest, a 10% rise in the stock makes you about 20%, and a 10% fall costs you about 20%. The loan stays the same when the stock drops, so the whole loss comes out of your own money. When too little of your money is left, the broker asks for more cash, which is called a margin call, and sells your stock if you do not send it.
+
+The same facts with fewer words.
+
+> Before: The rocket does not need ground or air to push on, so it works in empty space too, but it has to carry its own oxygen, because its fuel cannot burn without it. Empty tanks are useless weight, so the rocket drops them on the way up.
+>
+> After: Space has no air, so the rocket carries oxygen to burn its fuel. It drops empty tanks on the way up.
 
 Help text on a page.
 
@@ -120,7 +132,8 @@ One of these in a text is fine. Several together are what people notice.
 2. Look at each name and term. A person who never saw your work knows it, or the text explains it.
 3. Take out each sentence in turn. If the reader loses nothing, leave it out.
 4. Read what is left as this reader, once. Each sentence has a subject and a verb. Join two sentences when the second only finishes the first.
-5. In an explanation or a post, count the paragraphs and the numbers. Over two paragraphs or four numbers, remove the least needed facts.
+5. Go through the text word by word and remove each word that changes nothing.
+6. In an explanation or a post, count the paragraphs, the words and the numbers. Over two paragraphs, 100 words or four numbers, first remove words that add no meaning, then the least needed facts.
 
 A file needs the same check after you write it. Fix every copy of a sentence that appears in several files.
 
