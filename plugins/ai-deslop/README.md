@@ -1,44 +1,62 @@
 # ai-deslop
 
-Rules for writing prose without the AI tells.
+Makes Claude write text that you understand on the first read, with only true statements in it.
 
 ## Install
+
+In Claude Code, install the plugin. It then works in every project on the computer:
+
+```bash
+claude plugin marketplace add bumbeishvili/llm-skills && claude plugin install ai-deslop@llm-skills
+```
+
+The plugin has three hooks:
+
+- **At the start of a chat,** Claude gets the main rules and the path to the full ones.
+- **With every message you send,** Claude gets a short reminder. In long chats, a rule that Claude read only once is often broken.
+- **When Claude finishes a reply,** the length is checked, if you set a limit. A reply that is too long is sent back once for a shorter version. You still see the long one above it.
+
+To set a limit, add this to `~/.claude/settings.json`. Code blocks and web addresses do not count:
+
+```json
+{ "env": { "AI_DESLOP_MAX_CHARS": "280" } }
+```
+
+The length check needs Node.
+
+### The rules without the hooks
+
+Use this in Codex, or to keep the rules inside one project:
 
 ```bash
 npx degit bumbeishvili/llm-skills/plugins/ai-deslop/skills/ai-deslop .claude/skills/ai-deslop
 mkdir -p .agents/skills && ln -s ../../.claude/skills/ai-deslop .agents/skills/ai-deslop
 ```
 
-Needs `npx`. The first line installs the skill for Claude Code, the second links it for Codex. Invoke with `/ai-deslop` in Claude Code or `$ai-deslop` in Codex, or ask to deslop a file.
-
-### Making it always on
-
-A skill loads when the task matches its description, and writing style is not a task.
-
-In Claude Code, installing the whole plugin handles it. A `SessionStart` hook feeds `hooks/deslop-directive.md` into every session — the substance rules plus the tells that slip in practice, with a pointer to the full file.
-
-The hook is a Claude Code plugin feature, and the `degit` command above copies `skills/ai-deslop` only. For a skill-only install, or in Codex, add the line to `AGENTS.md` yourself:
+Then add this line to `AGENTS.md`. Without it the skill does not load for normal replies:
 
 ```markdown
-When writing any prose — chat replies, docs, commits, PRs, comments — follow `.claude/skills/ai-deslop/SKILL.md`.
+When writing any prose (chat replies, page copy, docs, commits, PRs, comments), follow `.claude/skills/ai-deslop/SKILL.md`.
 ```
 
 ### In claude.ai
 
-Chat has neither hooks nor `AGENTS.md`. Paste [`claude-ai-style.md`](claude-ai-style.md) into a custom style; the file says where. It is short rules plus one worked example, because a list of rules alone showed up in test answers as a visible template.
+Paste [`claude-ai-style.md`](claude-ai-style.md) into a custom style. The file says where.
 
-## Two rule sets
+## Why the rules look like this
 
-Human-facing prose takes the full pass. Files a model reads — SKILL.md, AGENTS.md, CLAUDE.md, specs, prompts — keep their headings, bullets, bold keys and tables, and take the substance and instruction-framing rules only.
+The first version listed the habits that make text sound like AI. On 29 December 2026 it was checked against one user's saved chats:
 
-Full rules in `skills/ai-deslop/SKILL.md`, session directive in `hooks/deslop-directive.md`.
+- The user still rejected replies as unclear in chats where the skill was loaded. After 1.8% of those replies the user complained, against 1.3% in chats without it. The two groups had different work, so this does not show that the skill made replies worse.
+- Sentence length, em dashes, long words and seven other countable things were about the same in rejected replies and in the rest.
+- The rejected texts used names that Claude had invented, packed many facts into few words, or gave a rule without an example.
+
+The rules now start from what the reader knows. In a blind test on 20 rejected replies, each compared twice, an AI judge chose the new rules over the old ones 37 times out of 40. Before that, the judge was checked on 6 rewrites that the user had accepted, each compared twice, and it agreed with the user 11 times out of 12. No person has scored the test yet. Short replies can still leave out something important: a check found this in 3 of the 20 new replies, against 1 of 20 with the old rules, which wrote longer ones.
 
 ## Sources
 
-Style tells: [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), [The Field Guide to AI Slop](https://www.ignorance.ai/p/the-field-guide-to-ai-slop), [Shaib & Wallace](https://www.khoury.northeastern.edu/ai-slop-is-a-common-online-nuisance-but-what-makes-a-piece-of-text-slop/).
-
-Literal phrasing and examples: Anthropic's [Fable 5.1 prompting guide](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-1) (writing density) and [prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) (examples, matching prompt style to output). Cross-checked against [humanizer](https://github.com/blader/humanizer)'s pattern list.
-
-Model-facing rules: prompt format affects instruction-following ([paper](https://arxiv.org/abs/2411.10541)), prohibitions are followed unreliably ([unite.ai](https://www.unite.ai/if-you-tell-ai-not-to-do-something-its-more-likely-to-do-it/), [Swimm](https://swimm.io/blog/understanding-llms-and-negation)), conflicting instructions resolve unpredictably ([ConInstruct](https://arxiv.org/pdf/2511.14342)), agents trust docs over source ([Codified Context](https://arxiv.org/html/2602.20478v1)).
+- Habits that sound like AI: [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), [The Field Guide to AI Slop](https://www.ignorance.ai/p/the-field-guide-to-ai-slop), [Shaib & Wallace](https://www.khoury.northeastern.edu/ai-slop-is-a-common-online-nuisance-but-what-makes-a-piece-of-text-slop/), [humanizer](https://github.com/blader/humanizer).
+- Examples and literal wording: Anthropic's [prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices).
+- Files a model reads: [prompt format](https://arxiv.org/abs/2411.10541), [negative instructions](https://swimm.io/blog/understanding-llms-and-negation), [conflicting instructions](https://arxiv.org/pdf/2511.14342), [docs against source](https://arxiv.org/html/2602.20478v1).
 
 Part of [llm-skills](../../).

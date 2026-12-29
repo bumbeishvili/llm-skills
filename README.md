@@ -56,13 +56,13 @@ npx degit bumbeishvili/llm-skills/plugins/playwright-repro/skills/playwright-rep
 
 ### [ai-deslop](plugins/ai-deslop/)
 
-Strip the AI tells from prose — numbers you measured, claims a reader can check. Separate rules for human-facing writing and for files a model reads.
+Makes Claude write text that people understand on the first read, with only true statements in it. Has a separate short rule set for files a model reads.
 
 ```bash
 npx degit bumbeishvili/llm-skills/plugins/ai-deslop/skills/ai-deslop .claude/skills/ai-deslop
 ```
 
-Style applies to every task, so description matching never loads this skill. To apply it to every reply, add a line to `AGENTS.md` pointing at `.claude/skills/ai-deslop/SKILL.md`; its [README](plugins/ai-deslop/README.md) has the wording. For claude.ai chat, paste [`claude-ai-style.md`](plugins/ai-deslop/claude-ai-style.md) into a custom style.
+This copies the rules only. To have them in every reply, install it as a plugin: its hooks load the rules in every chat. The [README](plugins/ai-deslop/README.md) has the steps, and a version for claude.ai chat.
 
 ---
 

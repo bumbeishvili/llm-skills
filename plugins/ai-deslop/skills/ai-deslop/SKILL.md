@@ -1,113 +1,126 @@
 ---
 name: ai-deslop
-description: Write prose a skeptical reader can check — numbers you measured and claims you can attribute, in sentences without the padding that gives generated text away. Applies to chat replies, markdown docs, READMEs, commit bodies, PR descriptions and code comments. Branches on audience — a full style pass for human-facing prose, structure-preserving rules for files a model reads (SKILL.md, AGENTS.md, CLAUDE.md, specs, prompts). Use when writing or editing prose of any kind, when a draft reads as AI-generated, or when asked to deslop, de-AI, or clean up the writing in a file.
+description: Write text that people understand on the first read and that contains only true, checkable statements. Applies to chat replies, page copy, labels and help text, markdown docs, READMEs, commit bodies, PR descriptions and code comments. Has a separate short rule set for files a model reads (SKILL.md, AGENTS.md, CLAUDE.md, specs, prompts). Use when writing or editing prose of any kind, when someone says a text is unclear, too long or reads as AI-generated, or when asked to deslop, simplify, shorten or clean up the writing in a file.
 ---
 
 # ai-deslop
 
-Two audiences, two rule sets. Decide which one you are writing for before applying anything below.
+The goal: the reader understands the text on the first read, and everything in it is true.
 
-**Human-facing** — chat replies, READMEs, docs, commit bodies, PR descriptions, code comments. Full pass: Substance, then Style. In comments, match the density and idiom of the surrounding file, and explain why rather than restating the line.
+Write for this reader unless the user describes another one. They own the project. They did not watch you work. English is their second language. They read once, on a phone.
 
-**Model-facing** — SKILL.md, AGENTS.md, CLAUDE.md, specs, prompt files, anything loaded as context. Apply Substance in full, then the rules in [For files a model reads](#for-files-a-model-reads). Keep the structure; the Style shape rules do not apply.
+## Before you write
 
-## Substance
+1. **Find the question.** The first sentence answers it, in the reader's own words.
+2. **Pick what the reader needs next:** the answer, a decision they must make, or a problem that affects them.
+3. **Leave out the rest.** How you worked, what you checked and what you noticed on the way stay out, unless the reader has to act on it.
+4. **Keep a chat reply to five short sentences or fewer.** The reader can ask for more. Go longer when they ask for detail, steps or a report. A length limit from the reader replaces this one.
 
-These outrank every style rule. A reader forgives an em dash. They stop trusting a document that invented a statistic.
+### What always stays
 
-- **Give the number you measured, or give no number.** Replace invented proportions — "half of what you learn", "most of the time", "80% of cases", "nine times out of ten" — with the count you actually have, or with the mechanism and no quantity at all.
-- **Rank only what you can rank.** "The single most expensive mistake", "the highest-yield technique", "the biggest problem in X" assert an ordering nobody established. Say what the thing costs and let the reader place it.
-- **Attribute it or drop it.** "Studies show", "experts agree", "industry reports suggest", "it is well known" stand in for a citation you do not have. Name the source, or state the claim as your own and carry the risk.
-- **Give the mechanism instead of the emphasis.** "X is critical" tells the reader nothing they can act on. "Without X the build silently reuses the previous config" tells them why to care and lets them check you.
-- **Say when you do not know.** A stated gap is usable. Hedged filler such as "may potentially help in some contexts" fills the space where the gap should be visible.
-- **Cut specifics with a short shelf life.** Version numbers, model names, benchmark figures and descriptions of current behaviour date faster than the document holding them. Keep the finding, drop the perishable detail, and link the source so a reader who wants the figure can get a current one.
+A short text can mislead by what it leaves out. Keep these, even when space is tight:
 
-## Style
+- Every decision the reader must make. If they do not all fit, give the number: "Two more things need your decision."
+- The bad side of a good number: the worst result, the losses, or the cases it does not cover.
+- How sure you are: "one run only", "not tested", "a guess".
 
-Each rule names what to write. The pattern it replaces follows.
+Drop background, method and extra examples first.
 
-### Sentences
+## Write
 
-- **State the claim on its own.** Contrastive scaffolding — "it's not just X, it's Y", "this isn't X, it's Y", "X rather than Y" for rhythm — adds a beat and no content. Contrast earns its place when the rejected option is one a reader would genuinely pick.
-- **End on the point.** A short profound-sounding closer reads as a summary while adding nothing: "A bug you cannot trigger is a bug you cannot verify." Finish on the operational detail, or stop at the previous sentence. In an explanation, the point can be one literal line naming what the steps add up to; see [Explanations](#explanations).
-- **Answer what was asked.** Rebutting a misconception the reader never raised ("it does not try every answer at once") hands them a wrong idea to process and then discard. Correct a misconception when the reader holds it.
-- **Use `is`.** "Serves as", "stands as", "represents", "marks", "boasts" and "features" inflate a plain statement of fact.
-- **Vary sentence length.** Uniform mid-length sentences produce an even cadence that reads as machine-paced. Put a short sentence after a long one.
-- **Repeat the word.** When a paragraph is about a cache, call it the cache every time. Rotating through synonyms makes a reader check whether the subject changed.
-- **List what there is.** Three items because there are three. Two is fine, five is fine; the shape of the list should come from the content. Apply the drop test below before trusting a triad.
+- **Shorten by removing facts.** Keep full sentences for the facts that stay. Squeezing the same facts into fewer words makes a text harder to read.
+- **Use words the reader already uses.** While you work you invent names for things, such as "the lead", "a stint" or "the second pass". The reader has never seen them. Describe the thing in plain words. Do the same for file names, setting names, ticket numbers and abbreviations.
+- **Say who does what.** "The site sells half of the shares" is clear. "Half is sold under the slice setting" is not.
+- **Put one idea in each sentence.** Use common words.
+- **Explain a rule with one example that has real values.** Start from something the reader can picture, such as "You have $10,000", and follow it to the result.
+- **Give each number its meaning:** what was counted, what it is compared with, and if it is good or bad.
+- **Use the same word for the same thing** in the whole text.
+- **On a page, say what the person sees or what happens when they use it.** Write a full sentence for a description. Use the term that the reader's field uses.
 
-### Words
+## Examples
 
-- **Prefer the plain word.** Frequent inflations: delve, tapestry, landscape, realm, testament, vibrant, crucial, intricate, robust, showcase, boasts, nestled, "in the heart of", "in today's fast-paced world", "at its core", "the key takeaway".
-- **Cut participle tails.** "…, highlighting the importance of maintainability" appended to a sentence adds significance without information. Make it a claim of its own or delete it.
-- **Commit to the verb.** "Might potentially be able to help" is three hedges wrapped around "helps".
-- **Say it literally.** A metaphor standing in for a direct statement ("this flag has teeth" for "this flag is enforced") makes the reader translate it back and carries connotations you did not choose. When a literal phrase exists, use it.
+A reply about a test. The first version has all the facts, but the reader has to know what "map", "pick" and "pair" mean.
 
-### Shape
+> Before: Yes, with two fixes. Start each map from the previous fit's pick, since the library settings saw 2010-25. Judge each pair on the year after both.
+>
+> After: Yes. There is one problem. Today's settings were chosen with 2010-2025 prices, so a test on older years can look too good. I will start every test from the same simple settings.
 
-- **Separate the sentences.** An em dash joining two independent clauses usually wants to be a full stop. One in a paragraph is punctuation; several is a fingerprint.
-- **Bold what a reader scans for** — a term being defined, the key in a list. Bolding for emphasis mid-paragraph reads as mechanical.
-- **Start a chat reply with the answer.** The first sentence carries content: no praise for the question, no restating it, no announcing what follows. Close without offering more help unless you name a specific next step.
-- **Write prose as prose.** A wall of `- **Header:** text` bullets suits a reference table and fails an explanation someone reads once. A process taught step by step follows [Explanations](#explanations).
-- **Sentence case in headings.** Title Case On Every Main Word is a formatting tell.
-- **Use standard list markers.** Emoji bullets, and section titles like "Challenges and Future Directions", signal a template rather than a document.
-- **Stop when the content stops.** Speculative wrap-ups such as "Despite its strengths, challenges remain" are filler in the shape of a conclusion.
+A rule. The first version is correct and abstract. The second one can be followed.
 
-## Explanations
+> Before: Each older price is worth an equal part of the money, so with 4 prices a win against 3 of them puts 75% into the fund.
+>
+> After: You have $10,000. The rule compares today's price with 4 older prices, and each one decides about $2,500. Today is higher than 3 of them, so $7,500 goes into the fund. The other $2,500 stays in cash.
 
-For a reply that teaches how something works. The reader keeps earlier steps in mind while reading later ones, so short steps with visible results are easier to follow than paragraphs. A question with a short answer gets the short answer and none of this layout.
+A progress report. The first version tells what the writer did.
 
-- **Answer at the depth asked.** Cover the main path for a capable non-expert. History, edge cases, failure modes and proofs wait for a follow-up unless they change the answer.
-- **Work one concrete example with real values**, so the reader sees each result instead of taking it on trust.
-- **Give each step a bold title on its own line**, then one or two short sentences, then the step's result on its own line. Write the title as plain bold text rather than a markdown list item, so the body lines up under it. When steps run in different places, name the place in parentheses after the title, such as "(server)" or "(browser)".
-- **Put math on LaTeX display lines, one result per line**, in school-level notation unless the reader signals expertise. Words stay outside equations.
-- **Describe an idea in plain words before naming it.** Give the technical name in its own short sentence once the reader will need it again. Keep definitions out of parentheses.
-- **Show what happens, and give the why where the question asks for it.** For a step that is hard to explain, say in one or two sentences what it achieves, and keep that sentence true.
-- **Do each step once.** A result found in one step is used later, not found again.
-- **Use one structure per reply.** Steps for a process, paragraphs for an argument, a table for items compared across the same attributes.
-- **Finish with the result**, then one literal line naming the idea the steps add up to.
+> Before: Root cause was a stale cache key in the export path; patched, re-ran the suite (212 passing) and verified against staging.
+>
+> After: The export works again. It was sending yesterday's file. The fix is not live yet: publish it when you are ready.
 
-## Calibration
+Help text on a page.
 
-Every pattern above is legitimate writing when chosen deliberately. Density and purpose separate a choice from a tic, and no single instance is a verdict — the tells stack.
+> Before: Smoothing window for baseline normalization.
+>
+> After: Compares today with the average of the last 30 days, so one unusual day does not change the result.
 
-Over-correcting does its own damage:
+## When the reader says it is unclear
 
-- Flat, clipped, voiceless prose is not the target. Claims a reader can check are the target.
-- An em dash you want is fine. A triad that is genuinely three things is fine. Contrast that clarifies a real alternative is fine.
-- Keep specifics you can support. Specificity is what slop lacks; removing detail to sound less confident throws away the part that was working.
-- Restating a load-bearing rule in a file a model reads is positioning, not repetition.
+New wording for the same sentences fails again. Go back to the question. Write only the answer, with none of the terms from your last reply, and add one example with real values. If the complaint is about text on a page, change that text and show the new version.
 
-## Checking your own draft
+## Keep it true
 
-You read your own draft as the meaning you intended rather than as the words on the page, so the rules above are easier to state than to apply to yourself. Four checks that work on your own draft:
+These rules outrank every other rule here.
 
-- **Drop test for lists.** Read each item alone. An item that says nothing by itself is there for rhythm. "Measured numbers, plain claims, no rhetorical scaffolding" has two concrete items and a third filling the slot; cutting it improves the sentence.
-- **Read the one-line summaries separately from the body.** Taglines, descriptions, commit subjects and table cells compress hardest, and compression invites a rhythmic pattern in place of content. They also read as labels rather than prose, so a careful review of the body passes over them.
-- **Fix every copy.** One summary reused across a README, a plugin manifest and a skill description turns a single padded phrase into several files to edit.
-- **Writing a file does not check it, and editing it checks only the lines you touched.** A file you authored has had no pass at all. When you ship a document alongside others, every file you wrote is part of the deliverable and needs its own pass.
+- Give a number you measured or can source. With no number, describe what happens.
+- Write "the most", "the biggest" or "the main cause" only after you compared the options.
+- Name the source of a claim, or say that it is your own opinion.
+- Say plainly what you do not know or did not check.
+- Compare each statement about code or data with the code or data.
+- When you simplify, keep the statement correct.
 
-Tells with a fixed shape are the findable ones. Tells defined by absence — a list item with no content, an aphorism sitting where a criterion belongs — need these checks instead.
+## Habits that sound like a machine
 
-## For files a model reads
+| Habit | Write this |
+|---|---|
+| "It's not X, it's Y" | Y, once |
+| A short wise line at the end | Stop at the last fact |
+| Three items for rhythm | The items that exist |
+| ", making it easy to…" at the end of a sentence | A new sentence, or nothing |
+| "Serves as", "boasts", "features" | "Is", "has" |
+| "Robust", "seamless", "crucial", "simply", "it's worth noting" | Nothing |
+| A metaphor | The literal words |
+| Several em dashes | Full stops |
+| Praise for the question, an offer of more help | The answer, then stop |
+| Bold and bullets in a short answer | Plain sentences |
 
-Apply Substance in full, then:
+One of these in a text is fine. Several together are what people notice.
 
-- **Keep the structure.** Headings, bullets, bold keys, tables, code blocks. Format affects how reliably a model follows a file, so preserve it rather than trimming it to human taste.
-- **Frame instructions positively.** Write "Wait on an observable condition: `until()`, `waitForSelector`" in place of "never use a fixed sleep". Models follow prohibitions unreliably, and naming a forbidden thing tends to activate it. Where the anti-pattern has to appear, state the correct action first and the pattern to avoid second.
-- **State each rule once, in one authoritative place.** Overlapping rule sections leave a model no way to tell which governs, and it resolves the conflict unpredictably.
-- **Keep prose and code in agreement.** A document describing behaviour the code does not have gets followed anyway, because agents trust documentation over source. Check every claim about a file against the file.
-- **Replace aphorisms with criteria.** An aphorism sits in the slot where the operational rule belongs. Instead of "a bug you cannot trigger is a bug you cannot verify", state the condition under which to stop reproducing and ask for what is missing.
+## Check before you send
 
-## On request: cleaning up an existing file
+1. Read only the first sentence. It answers the question.
+2. Look at each name and term. A person who never saw your work knows it, or the text explains it.
+3. Take out each sentence in turn. If the reader loses nothing, leave it out.
+4. Read what is left as this reader, once. Each sentence has a subject and a verb.
 
-"Deslop this" means edit the file and report what you cut. "Audit this" or "what would you change" means report first and wait. Take the imperative as authority to cut.
+A file needs the same check after you write it. Fix every copy of a sentence that appears in several files.
 
-1. Read the whole file, plus anything it cross-references.
-2. Verify its factual claims against the code, config or source it describes. Fix drift before touching style, and report it separately — a document that contradicts its own artifact is the more expensive defect.
-3. Walk the Substance and Style sections above with the file open, one rule at a time, reading the rules as written. A pattern list recalled from memory loses entries between passes, and the entries it loses are the ones you last found nothing for.
-4. **Ask what the document is for, then cut what does not serve that.** A README exists so a reader can install the thing and judge whether they want it. Design rationale, a restatement of the artifact's own contents, and a gloss on a cited source all belong somewhere else.
-5. **Cut structure as well as sentences.** A one-row table, a section explaining a file the reader can open, and a bulleted list where one line would do are padding with formatting on top. Deleting a section is a normal outcome of this pass.
-6. Report the result: word count before and after, what you removed, and why each cut was safe. Lead with the most expensive defect. Name the same defect anywhere else you noticed it, without fixing files you were not asked about.
+## Files a model reads
 
-Judge the file rather than the author, and mark which findings you measured and which are your reading.
+For SKILL.md, AGENTS.md, CLAUDE.md, specs and prompts:
+
+- Keep the headings, bullets, bold keys, tables and code blocks.
+- Say what to do. Put the thing to avoid second, and only when it is needed.
+- State each rule once, in one place.
+- Give a condition the model can test, in place of a saying.
+- Show one example of the result you want.
+- Make the text agree with the code it describes.
+
+## Cleaning up an existing file
+
+"Deslop this" means edit the file. "Audit this" means report first and wait.
+
+1. Read the whole file and what it links to.
+2. Compare its claims with the code or data. Fix wrong claims first, and report them separately.
+3. Ask what the file is for. Remove the parts that do not serve that, including whole sections.
+4. Rewrite what is left with the rules above, then do the check.
+5. Report the wrong claims you found, then what you removed.

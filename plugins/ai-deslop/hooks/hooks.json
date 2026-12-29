@@ -9,6 +9,26 @@
           }
         ]
       }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cat \"${CLAUDE_PLUGIN_ROOT}\"/hooks/reply-reminder.md; if [ -n \"$AI_DESLOP_MAX_CHARS\" ]; then echo \"This reader's limit is $AI_DESLOP_MAX_CHARS characters for the whole reply, unless they ask for a longer text.\"; fi"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}\"/hooks/reply-length.cjs"
+          }
+        ]
+      }
     ]
   }
 }

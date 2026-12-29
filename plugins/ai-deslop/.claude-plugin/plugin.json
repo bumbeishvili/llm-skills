@@ -1,6 +1,6 @@
 {
   "name": "ai-deslop",
-  "description": "Write prose a skeptical reader can check: numbers you measured and claims you can attribute, in sentences without the padding that gives generated text away. Covers chat replies, docs, READMEs, commit bodies, PR descriptions and code comments, and branches on audience — a full style pass for human-facing prose, structure-preserving rules for files a model reads. Includes an audit procedure for cleaning up an existing document on request.",
+  "description": "Write text that people understand on the first read and that contains only true, checkable statements. Covers chat replies, page copy, docs, READMEs, commit bodies, PR descriptions and code comments. Hooks load the rules at the start of every chat, repeat the short version with every message, and can hold replies to a length limit you set.",
   "author": {
     "name": "David Bumbeishvili",
     "email": "me@davidb.dev"
