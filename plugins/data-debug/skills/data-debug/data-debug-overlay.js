@@ -4,7 +4,8 @@
  * Add `#debug` to any URL and every element carrying a `data-calc` attribute gets a dashed outline and a "ƒx" badge.
  * Hover or tap a badge to see how the figure was worked out, as a card: `data-calc-note` as its title, the sheet most
  * of its columns come from, then `data-calc` a row a line, the line's term on the left and how it is worked out on
- * the right. Press Esc — or remove the hash — to exit.
+ * the right, then `data-calc-example` laid out the same way under the heading "Example", where the element has one.
+ * Press Esc — or remove the hash — to exit.
  *
  * Drop-in:  <script src="data-debug-overlay.js"></script>   (auto-inits on load)
  * Manual:   const overlay = initDataDebugOverlay({ accent, modalSelector, sources, sheets, sheetWord });
@@ -36,6 +37,8 @@
 	const HINT = 'Data debug: hover or tap a ƒx badge to see how it was worked out. Esc to exit.';
 	const MORE_BY_MOUSE = 'More below: turn the mouse wheel over the ƒx badge';
 	const MORE_BY_TOUCH = 'More below: drag to scroll, tap to close';
+	// The heading over an explanation's example.
+	const EXAMPLE_TITLE = 'Example';
 	// The outline's distance from its element, the badge's size, and the space between a badge and the outline it
 	// follows.
 	const OUTSET = 3;
@@ -70,6 +73,9 @@
 		/* A row a line: its term, then how it is worked out. A rule sets each row off from the one above. */
 		.dc-rows { display: grid; grid-template-columns: minmax(0, max-content) minmax(0, 1fr); }
 		.dc-rows.dc-titled { margin-top: 12px; }
+		/* The example's heading, and its rows close under it. */
+		.dc-part-title { margin-top: 16px; font-weight: 600; color: #fff; }
+		.dc-rows.dc-headed { margin-top: 4px; }
 		.dc-term, .dc-how { border-top: 1px solid rgba(255, 255, 255, .14); padding: 5px 0; }
 		.dc-term { max-width: 16rem; padding-right: 20px; font-weight: 600; color: #fff; }
 		.dc-wide { grid-column: 1 / -1; }
@@ -164,17 +170,28 @@
 		}, []);
 	}
 
-	// An explanation as a card: its rows, and the sheet most of its columns come from. That sheet is named once, at the
-	// top, and left off its columns; a column of another sheet keeps its sheet.
-	function cardOf(note, calc, sheets) {
-		const rows = calc.split('\n').map((line) => {
+	// A text's lines as the card's rows: each line's term, and the lines its working takes.
+	const rowsOf = (text, sheets) =>
+		text.split('\n').map((line) => {
 			const { term, how } = termOf(line.replace(/\.$/, ''));
 			return { term, lines: linesOf(how.split(STEP_MARK).map((step) => partsOf(step, sheets))) };
 		});
-		const columns = rows.flatMap((row) => row.lines.flat()).filter((part) => part.name && part.sheet && part.column);
+
+	// An explanation as a card: its parts, each { title, rows } (the calc's rows, then the example's under its heading
+	// where the element has one), and the sheet most of their columns come from. That sheet is named once, at the top,
+	// and left off its columns; a column of another sheet keeps its sheet.
+	function cardOf(note, calc, example, sheets) {
+		const parts = [
+			{ title: null, rows: rowsOf(calc, sheets) },
+			...(example ? [{ title: EXAMPLE_TITLE, rows: rowsOf(example, sheets) }] : [])
+		];
+		const columns = parts
+			.flatMap((part) => part.rows)
+			.flatMap((row) => row.lines.flat())
+			.filter((part) => part.name && part.sheet && part.column);
 		const named = columns.reduce((counts, part) => counts.set(part.sheet, (counts.get(part.sheet) ?? 0) + 1), new Map());
 		const mostNamed = [...named].reduce((most, entry) => (most && most[1] >= entry[1] ? most : entry), null);
-		return { note, rows, sheet: mostNamed ? mostNamed[0] : null };
+		return { note, parts, sheet: mostNamed ? mostNamed[0] : null };
 	}
 
 	// One part of a line: a name as code (with its sheet where that is not the card's own), a sign, or words.
@@ -191,14 +208,11 @@
 		return part.text;
 	}
 
-	// The card's content: what is explained, the sheet its columns come from, then a row a line.
-	function tipContent(card, sheetWord) {
-		const note = card.note && classed('div', 'dc-note', card.note);
-		const sheet = card.sheet && classed('div', 'dc-sheet', `Columns are from the ${sheetWord} `);
-		if (sheet) sheet.append(classed('span', 'dc-code', card.sheet));
-		const rows = classed('div', note || sheet ? 'dc-rows dc-titled' : 'dc-rows');
-		rows.append(
-			...card.rows.flatMap((row) => {
+	// A part's rows, a row a line: its term, then how it is worked out.
+	function rowsNode(rows, card, className) {
+		const node = classed('div', className);
+		node.append(
+			...rows.flatMap((row) => {
 				const how = classed('div', row.term ? 'dc-how' : 'dc-how dc-wide');
 				how.append(
 					...row.lines.map((parts, lineIndex) => {
@@ -210,7 +224,21 @@
 				return row.term ? [classed('div', 'dc-term', row.term), how] : [how];
 			})
 		);
-		return [note, sheet, rows].filter(Boolean);
+		return node;
+	}
+
+	// The card's content: what is explained, the sheet its columns come from, then a row a line, and the example's rows
+	// under their heading.
+	function tipContent(card, sheetWord) {
+		const note = card.note && classed('div', 'dc-note', card.note);
+		const sheet = card.sheet && classed('div', 'dc-sheet', `Columns are from the ${sheetWord} `);
+		if (sheet) sheet.append(classed('span', 'dc-code', card.sheet));
+		const parts = card.parts.flatMap((part, index) => {
+			const title = part.title && classed('div', 'dc-part-title', part.title);
+			const placed = title ? ' dc-headed' : index === 0 && (note || sheet) ? ' dc-titled' : '';
+			return [title, rowsNode(part.rows, card, `dc-rows${placed}`)].filter(Boolean);
+		});
+		return [note, sheet, ...parts].filter(Boolean);
 	}
 
 	// The line at a card's foot saying how to scroll it, by the pointer the window has.
@@ -248,7 +276,8 @@
 			outline: mark.outline,
 			badge: badges[index],
 			calc: mark.element.getAttribute('data-calc'),
-			note: mark.element.getAttribute('data-calc-note')
+			note: mark.element.getAttribute('data-calc-note'),
+			example: mark.element.getAttribute('data-calc-example')
 		}));
 	}
 
@@ -558,10 +587,10 @@
 				root.append(tip);
 			}
 			// Filled again when the window's size changes, which changes whether the card holds more than it shows.
-			const key = [mark.note ?? '', mark.calc, window.innerWidth, window.innerHeight].join('\n');
+			const key = [mark.note ?? '', mark.calc, mark.example ?? '', window.innerWidth, window.innerHeight].join('\n');
 			if (key !== tipKey) {
 				tipKey = key;
-				tip.replaceChildren(...tipContent(cardOf(mark.note, mark.calc, sheets), config.sheetWord));
+				tip.replaceChildren(...tipContent(cardOf(mark.note, mark.calc, mark.example, sheets), config.sheetWord));
 				if (tip.scrollHeight > tip.clientHeight) tip.append(moreHint());
 			}
 			const place = placeTip(mark.badge, tip.offsetWidth, tip.offsetHeight);

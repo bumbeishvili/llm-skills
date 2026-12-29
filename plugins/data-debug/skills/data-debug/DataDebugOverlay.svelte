@@ -20,10 +20,11 @@
 
 <script>
 	// The `data-calc` inspector (Svelte + Tailwind, written for SvelteKit). `#debug` on an address turns it on: every
-	// element with an explanation (`data-calc`, and `data-calc-note` naming what it explains) gets a dashed outline and
-	// a ƒx badge, and hovering or tapping a badge shows how the figure was worked out, as a card: its title, the sheet
-	// most of its columns come from, then a row a line, the line's term on the left and how it is worked out on the
-	// right. It stays on from page to page until Esc, or taking the hash off the address, turns it off. Mount it once,
+	// element with an explanation (`data-calc`, `data-calc-note` naming what it explains, and `data-calc-example`
+	// working one item's numbers through it) gets a dashed outline and a ƒx badge, and hovering or tapping a badge shows
+	// how the figure was worked out, as a card: its title, the sheet most of its columns come from, then a row a line,
+	// the line's term on the left and how it is worked out on the right, then the example's rows under the heading
+	// "Example". It stays on from page to page until Esc, or taking the hash off the address, turns it off. Mount it once,
 	// after the page slot, in the layout of the pages it covers. For a zero-dependency drop-in, use
 	// data-debug-overlay.js.
 	import { onDestroy, onMount } from 'svelte';
@@ -60,6 +61,8 @@
 	const STEP_MARK = ' = ';
 	// The arithmetic signs between values, set apart from the words around them.
 	const SIGNS = /( ÷ | × | \+ | − )/;
+	// The heading over an explanation's example.
+	const EXAMPLE_TITLE = 'Example';
 
 	let enabled = false;
 	let marks = [];
@@ -85,7 +88,8 @@
 	// The card is built from the explanation's text, so it is built once per explanation, not once per frame.
 	$: tipNote = tip ? tip.note : null;
 	$: tipCalc = tip ? tip.calc : null;
-	$: card = tipCalc === null ? null : cardOf(tipNote, tipCalc, Object.values(sheets ?? {}));
+	$: tipExample = tip ? tip.example : null;
+	$: card = tipCalc === null ? null : cardOf(tipNote, tipCalc, tipExample, Object.values(sheets ?? {}));
 	$: tipPlace = tip && placeTip(tip.badge, tipWidth, tipHeight);
 	$: files = Object.values(sources ?? {}).join(' · ');
 
@@ -163,17 +167,28 @@
 		}, []);
 	}
 
-	// An explanation as a card: its rows, and the sheet most of its columns come from. That sheet is named once, at the
-	// top, and left off its columns; a column of another sheet keeps its sheet.
-	function cardOf(note, calc, sheets) {
-		const rows = calc.split('\n').map((line) => {
+	// A text's lines as the card's rows: each line's term, and the lines its working takes.
+	const rowsOf = (text, sheets) =>
+		text.split('\n').map((line) => {
 			const { term, how } = termOf(line.replace(/\.$/, ''));
 			return { term, lines: linesOf(how.split(STEP_MARK).map((step) => partsOf(step, sheets))) };
 		});
-		const columns = rows.flatMap((row) => row.lines.flat()).filter((part) => part.name && part.sheet && part.column);
+
+	// An explanation as a card: its parts, each { title, rows } (the calc's rows, then the example's under its heading
+	// where the element has one), and the sheet most of their columns come from. That sheet is named once, at the top,
+	// and left off its columns; a column of another sheet keeps its sheet.
+	function cardOf(note, calc, example, sheets) {
+		const parts = [
+			{ title: null, rows: rowsOf(calc, sheets) },
+			...(example ? [{ title: EXAMPLE_TITLE, rows: rowsOf(example, sheets) }] : [])
+		];
+		const columns = parts
+			.flatMap((part) => part.rows)
+			.flatMap((row) => row.lines.flat())
+			.filter((part) => part.name && part.sheet && part.column);
 		const named = columns.reduce((counts, part) => counts.set(part.sheet, (counts.get(part.sheet) ?? 0) + 1), new Map());
 		const mostNamed = [...named].reduce((most, entry) => (most && most[1] >= entry[1] ? most : entry), null);
-		return { note, rows, sheet: mostNamed ? mostNamed[0] : null };
+		return { note, parts, sheet: mostNamed ? mostNamed[0] : null };
 	}
 
 	// Whether an element is drawn: one under `display: none` has no boxes, and a hidden one leaves its space empty.
@@ -204,7 +219,8 @@
 			outline: mark.outline,
 			badge: badges[index],
 			calc: mark.element.getAttribute('data-calc'),
-			note: mark.element.getAttribute('data-calc-note')
+			note: mark.element.getAttribute('data-calc-note'),
+			example: mark.element.getAttribute('data-calc-example')
 		}));
 	}
 
@@ -413,9 +429,9 @@
 		{/each}
 
 		{#if tip && card}
-			<!-- What is explained, the sheet its columns come from, then a row a line. A card taller than the window
-			     scrolls, by touch or with the wheel over its badge. Only a finger reaches the card (see .tip): a tap on
-			     it closes it. -->
+			<!-- What is explained, the sheet its columns come from, then a row a line, and the example's rows under their
+			     heading. A card taller than the window scrolls, by touch or with the wheel over its badge. Only a finger
+			     reaches the card (see .tip): a tap on it closes it. -->
 			<!-- svelte-ignore a11y-no-static-element-interactions a11y-click-events-have-key-events -->
 			<div
 				class="tip absolute z-10 max-h-[calc(100dvh-16px)] w-max max-w-[min(720px,calc(100vw-16px))] overflow-y-auto overscroll-contain rounded-lg border px-5 py-4 text-left text-[14px] leading-[1.5] shadow-xl"
@@ -436,19 +452,28 @@
 						Columns are from the {sheetWord} <code class="code rounded px-1 font-mono">{card.sheet}</code>
 					</p>
 				{/if}
-				<dl class="rows" class:titled={card.note || card.sheet}>
-					{#each card.rows as row}
-						{#if row.term}
-							<dt class="term font-semibold">{row.term}</dt>
-						{/if}
-						<dd class="how" class:wide={!row.term}>
-							{#each row.lines as parts, lineIndex}
-								<!-- A line's parts sit on one source line, so no space comes between a name and the comma after it. -->
-								<p class:step={lineIndex > 0}>{#each parts as part, partIndex}{#if part.name}<code class="code rounded px-1 font-mono text-[13px]">{#if part.sheet && (part.sheet !== card.sheet || !part.column)}<span class="other-sheet">{part.sheet}{part.column ? ' › ' : ''}</span>{/if}{part.column ?? ''}</code>{:else if part.equals}<span class="equals" class:leads={partIndex === 0}>=</span>{:else if part.sign}<span class="sign">{part.sign}</span>{:else}{part.text}{/if}{/each}</p>
-							{/each}
-						</dd>
-					{/each}
-				</dl>
+				{#each card.parts as cardPart, cardPartIndex}
+					{#if cardPart.title}
+						<p class="part-title font-semibold">{cardPart.title}</p>
+					{/if}
+					<dl
+						class="rows"
+						class:titled={!cardPart.title && cardPartIndex === 0 && (card.note || card.sheet)}
+						class:headed={cardPart.title}
+					>
+						{#each cardPart.rows as row}
+							{#if row.term}
+								<dt class="term font-semibold">{row.term}</dt>
+							{/if}
+							<dd class="how" class:wide={!row.term}>
+								{#each row.lines as parts, lineIndex}
+									<!-- A line's parts sit on one source line, so no space comes between a name and the comma after it. -->
+									<p class:step={lineIndex > 0}>{#each parts as part, partIndex}{#if part.name}<code class="code rounded px-1 font-mono text-[13px]">{#if part.sheet && (part.sheet !== card.sheet || !part.column)}<span class="other-sheet">{part.sheet}{part.column ? ' › ' : ''}</span>{/if}{part.column ?? ''}</code>{:else if part.equals}<span class="equals" class:leads={partIndex === 0}>=</span>{:else if part.sign}<span class="sign">{part.sign}</span>{:else}{part.text}{/if}{/each}</p>
+								{/each}
+							</dd>
+						{/each}
+					</dl>
+				{/each}
 				{#if tipOverflows}
 					<p class="more sticky -bottom-4 -mx-5 -mb-4 px-5 py-2 text-[12px]">
 						<span class="by-mouse">More below: turn the mouse wheel over the ƒx badge</span>
@@ -519,7 +544,8 @@
 	}
 
 	.note,
-	.term {
+	.term,
+	.part-title {
 		color: #fff;
 	}
 
@@ -535,6 +561,15 @@
 
 	.rows.titled {
 		margin-top: 12px;
+	}
+
+	/* The example's heading, and its rows close under it. */
+	.part-title {
+		margin-top: 16px;
+	}
+
+	.rows.headed {
+		margin-top: 4px;
 	}
 
 	.term,

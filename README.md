@@ -78,7 +78,7 @@ npx degit bumbeishvili/llm-skills/plugins/mcp-api-integration/skills/mcp-api-int
 
 ### [data-debug](plugins/data-debug/)
 
-Check a page's numbers against their source. Tag each figure with a `data-calc` explanation in plain words, then add `#debug` to the URL to read it back in the browser.
+Check a page's numbers against their source. Tag each figure with a `data-calc` explanation in plain words and a `data-calc-example` that works one real item's numbers through it, then add `#debug` to the URL to read both back in the browser.
 
 ```bash
 npx degit bumbeishvili/llm-skills/plugins/data-debug/skills/data-debug .claude/skills/data-debug
