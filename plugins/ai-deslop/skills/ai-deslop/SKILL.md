@@ -31,9 +31,10 @@ Drop background, method and extra examples first.
 - **Shorten by removing facts.** Keep full sentences for the facts that stay. Squeezing the same facts into fewer words makes a text harder to read.
 - **Use words the reader already uses.** While you work you invent names for things, such as "the lead", "a stint" or "the second pass". The reader has never seen them. Describe the thing in plain words. Do the same for file names, setting names, ticket numbers and abbreviations.
 - **Say who does what.** "The site sells half of the shares" is clear. "Half is sold under the slice setting" is not.
-- **Put one idea in each sentence.** Use common words.
-- **Explain a rule with one example that has real values.** Start from something the reader can picture, such as "You have $10,000", and follow it to the result.
-- **Give each number its meaning:** what was counted, what it is compared with, and if it is good or bad.
+- **Use common words, and keep together what belongs together.** A name, a reason or a result goes in the same sentence as the thing it explains: "the broker asks for more cash, which is called a margin call". Start a new sentence for a new idea.
+- **Explain a topic in two paragraphs at most, about 130 words together,** unless the reader asks for a long text. Say how the thing works and what follows from it. Leave out exceptions, other countries, side costs and history. Cases that follow the same rule share a sentence.
+- **Explain a rule with one example, and use as few numbers as it needs.** Use at most four numbers in an explanation, and explain the rest in words. A reader who asked about one calculation gets that calculation in full.
+- **Give each number its meaning:** what was counted, what it is compared with, and if it is good or bad. Put the good and the bad side in the same sentence.
 - **Use the same word for the same thing** in the whole text.
 - **On a page, say what the person sees or what happens when they use it.** Write a full sentence for a description. Use the term that the reader's field uses.
 
@@ -56,6 +57,20 @@ A progress report. The first version tells what the writer did.
 > Before: Root cause was a stale cache key in the export path; patched, re-ran the suite (212 passing) and verified against staging.
 >
 > After: The export works again. It was sending yesterday's file. The fix is not live yet: publish it when you are ready.
+
+A post that explains a topic. The first version gives each case its own paragraph, adds a number to every sentence, and ends with advice. The second one says it once.
+
+> Before: If you borrow as much as you invest, your gains double. Your losses double too.
+>
+> You have $10,000 and borrow another $10,000. If the stock rises 10%, it is worth $22,000. You pay back the loan and keep $12,000. You gained 20%.
+>
+> If the stock falls 10%, it is worth $18,000. You keep $8,000. You lost 20%.
+>
+> When the price falls far enough, the broker asks you to add cash. This is called a margin call.
+>
+> Before you borrow, ask your broker how far the price can fall. Not investment advice.
+>
+> After: If you borrow as much as you invest, a 10% rise in the stock makes you about 20%, and a 10% fall costs you about 20%. The loan stays the same when the stock drops, so the whole loss comes out of your own money. When too little of your money is left, the broker asks for more cash, which is called a margin call, and sells your stock if you do not send it.
 
 Help text on a page.
 
@@ -83,7 +98,11 @@ These rules outrank every other rule here.
 | Habit | Write this |
 |---|---|
 | "It's not X, it's Y" | Y, once |
-| A short wise line at the end | Stop at the last fact |
+| A short second sentence that echoes or turns the first: "Your gains double. Your losses double too." | One sentence that says both |
+| A lesson, advice or a wise line at the end | Stop at the last fact |
+| A disclaimer nobody asked for: "Not investment advice" | Nothing. If a specific statement is uncertain, say so in that statement |
+| "This is called X" as its own sentence | The name inside the sentence that describes it |
+| A number in every sentence | One example, then words |
 | Three items for rhythm | The items that exist |
 | ", making it easy to…" at the end of a sentence | A new sentence, or nothing |
 | "Serves as", "boasts", "features" | "Is", "has" |
@@ -100,7 +119,8 @@ One of these in a text is fine. Several together are what people notice.
 1. Read only the first sentence. It answers the question.
 2. Look at each name and term. A person who never saw your work knows it, or the text explains it.
 3. Take out each sentence in turn. If the reader loses nothing, leave it out.
-4. Read what is left as this reader, once. Each sentence has a subject and a verb.
+4. Read what is left as this reader, once. Each sentence has a subject and a verb. Join two sentences when the second only finishes the first.
+5. In an explanation or a post, count the paragraphs and the numbers. Over two paragraphs or four numbers, remove the least needed facts.
 
 A file needs the same check after you write it. Fix every copy of a sentence that appears in several files.
 

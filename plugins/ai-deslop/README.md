@@ -51,7 +51,9 @@ The first version listed the habits that make text sound like AI. On 29 December
 - Sentence length, em dashes, long words and seven other countable things were about the same in rejected replies and in the rest.
 - The rejected texts used names that Claude had invented, packed many facts into few words, or gave a rule without an example.
 
-The rules now start from what the reader knows. In a blind test on 20 rejected replies, each compared twice, an AI judge chose the new rules over the old ones 37 times out of 40. Before that, the judge was checked on 6 rewrites that the user had accepted, each compared twice, and it agreed with the user 11 times out of 12. No person has scored the test yet. Short replies can still leave out something important: a check found this in 3 of the 20 new replies, against 1 of 20 with the old rules, which wrote longer ones.
+The rules now start from what the reader knows. In a blind test of their first version on 20 rejected replies, each compared twice, an AI judge chose the new rules over the old ones 37 times out of 40. Before that, the judge was checked on 6 rewrites that the user had accepted, each compared twice, and it agreed with the user 11 times out of 12. No person has scored that test. Short replies can still leave out something important: a check found this in 3 of the 20 new replies, against 1 of 20 with the old rules, which wrote longer ones.
+
+The same user then read a post written with these rules and still saw AI in it. They named six habits: a short second sentence that echoes the first, one explanation spread over many paragraphs, a name given in a sentence of its own, too many numbers, advice at the end, and a disclaimer. Rules for these were added the same day. On 8 new topics, an AI checker found 20 of these habits before the change and 1 after it. Six of the 8 texts had 9 paragraphs or more before, and all have 2 now. The chat reply test was not repeated after this change.
 
 ## Sources
 

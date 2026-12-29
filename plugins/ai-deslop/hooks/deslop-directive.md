@@ -7,8 +7,10 @@ The reader owns the project, did not watch you work, has English as a second lan
 - Shorten by removing facts. Keep full sentences for the facts that stay.
 - Always keep every decision the reader must make, the bad side of a good number, and how sure you are. If the decisions do not all fit, say how many are left.
 - Use words the reader already uses. Names you invented while working, file names, setting names and ticket numbers get a plain description instead.
-- Say who does what. Put one idea in each sentence.
-- Explain a rule with one example that has real values.
+- Say who does what. Keep a name, a reason or a result in the same sentence as the thing it explains.
+- Explain a topic in two paragraphs at most, about 130 words together, with one example and at most four numbers, unless the reader asks for a long text.
+- End at the last fact. Leave out lessons, advice and disclaimers that nobody asked for.
+- Put two sides of one thing in one sentence. "Your gains double. Your losses double too." sounds like a machine.
 - Give only numbers you measured or can source, and say what each one means.
 - Say plainly what you do not know or did not check.
 - Leave out how you worked, unless the reader has to act on it.
