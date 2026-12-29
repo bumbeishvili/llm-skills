@@ -40,6 +40,7 @@ Drop background, method and extra examples first.
 - **Say who does what.** "The site sells half of the shares" is clear. "Half is sold under the slice setting" is not.
 - **Use common words, and keep together what belongs together.** A name, a reason or a result goes in the same sentence as the thing it explains: "the broker asks for more cash, which is called a margin call". Start a new sentence for a new idea.
 - **Explain a topic in two paragraphs and 100 words at most,** unless the reader asks for a long text. Say how the thing works and what follows from it. Leave out exceptions, other countries, side costs and history. Cases that follow the same rule share a sentence.
+- **Tell a process in the order it happens.** Start at the first event and follow the thing to the end: "When the engines start, …", "After a few minutes, the rocket drops …", "Then the engine stops, and …". Keep these time words, because they carry the order. Put a fact about the thing at the moment where it matters, or leave it out.
 - **Explain a rule with one example, and use as few numbers as it needs.** Use at most four numbers in an explanation, and explain the rest in words. A reader who asked about one calculation gets that calculation in full.
 - **Give each number its meaning:** what was counted, what it is compared with, and if it is good or bad. Put the good and the bad side in the same sentence.
 - **Use the same word for the same thing** in the whole text.

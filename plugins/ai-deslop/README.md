@@ -57,6 +57,8 @@ The same user then read a post written with these rules and still saw AI in it. 
 
 In a second post the user marked words that add no meaning, such as "heavy" in "a heavy ball". The skill now has a rule for these words and a limit of 100 words for an explanation. On 8 topics, an AI reader chose the new texts over the earlier ones 14 times out of 16. An AI checker still marked about 7 needless phrases per 100 words, the same as before, so this habit is not solved.
 
+Cutting words left a text that read as a list of facts, so a process is now told in the order it happens. On 6 processes, an AI reader said the new texts flow better 10 times out of 12, and found them easier to understand 7 times out of 12.
+
 ## Sources
 
 - Habits that sound like AI: [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), [The Field Guide to AI Slop](https://www.ignorance.ai/p/the-field-guide-to-ai-slop), [Shaib & Wallace](https://www.khoury.northeastern.edu/ai-slop-is-a-common-online-nuisance-but-what-makes-a-piece-of-text-slop/), [humanizer](https://github.com/blader/humanizer).
