@@ -46,6 +46,7 @@ Drop background, method and extra examples first.
 - **Give each number its meaning:** what was counted, what it is compared with, and if it is good or bad. Put the good and the bad side in the same sentence.
 - **Use the same word for the same thing** in the whole text.
 - **On a page, say what the person sees or what happens when they use it.** Write a full sentence for a description. Use the term that the reader's field uses.
+- **In a code comment, say why the code is like that.** One or two sentences are enough. Leave out a comment that repeats the line below it.
 
 ## Examples
 

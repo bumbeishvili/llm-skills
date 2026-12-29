@@ -14,7 +14,7 @@ The plugin has four hooks:
 
 - **At the start of a chat,** Claude gets the main rules and the path to the full ones.
 - **With every message you send,** Claude gets a short reminder. In long chats, a rule that Claude read only once is often broken.
-- **When Claude writes a file,** the new text is checked for long sentences and for habits such as "This is called X". Claude gets a list of the sentences to fix. This covers markdown, text and page files (`.html`, `.svelte`, `.vue`, `.jsx`, `.tsx`, `.astro`). It does not see text inside JavaScript or JSON, or files written with a shell command.
+- **When Claude writes a file,** the new text is checked for long sentences and for habits such as "This is called X". Claude gets a list of the sentences to fix. This covers markdown, text and page files (`.html`, `.svelte`, `.vue`, `.jsx`, `.tsx`, `.astro`), and comments in JavaScript, TypeScript, CSS, Python, shell and YAML files. It does not see text in JavaScript strings or in JSON, or files written with a shell command.
 - **When Claude finishes a reply,** the length is checked, if you set a limit. A reply that is too long is sent back once for a shorter version. You still see the long one above it.
 
 To set a limit, add this to `~/.claude/settings.json`. Code blocks and web addresses do not count:
@@ -37,7 +37,7 @@ mkdir -p .agents/skills && ln -s ../../.claude/skills/ai-deslop .agents/skills/a
 Then add this line to `AGENTS.md`. Without it the skill does not load for normal replies:
 
 ```markdown
-When writing any prose (chat replies, page copy, docs, commits, PRs, comments), follow `.claude/skills/ai-deslop/SKILL.md`.
+Use the ai-deslop skill for every text that a person will read: chat replies, questions, code comments, page copy, docs, commits and PRs. Read `.claude/skills/ai-deslop/SKILL.md` before the first such text in a chat.
 ```
 
 ### In claude.ai

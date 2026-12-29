@@ -8,6 +8,17 @@ This is the instruction source for Codex and Claude. Edit project rules here; `.
 
 Explicit user instructions take precedence. The project workflow below overrides conflicting skill defaults, including completion status, phone checks and screenshot formatting.
 
+## Text that people read
+
+Use the ai-deslop skill for every text that a person will read. Read `.claude/skills/ai-deslop/SKILL.md` before the first such text in a chat, and again after the chat was summarized. Then follow it each time you write:
+
+- a chat reply, a question or a progress message
+- a code comment
+- page copy, a label or an error message
+- a document, a commit message, a PR description or a ticket comment
+
+When the ai-deslop plugin is installed, use the plugin's copy of the file.
+
 ## Rules *(unless user suggests otherwise)*
 
 1. **No Repetition** - Extract logic into functions
@@ -67,7 +78,6 @@ Shared skill sources live in `.claude/skills/`. Codex discovers the same folders
 
 Most skills load themselves when the task matches their description; these notes cover what description-matching misses.
 
-- **ai-deslop** — writing style is not a task, so this one never self-triggers. Follow `.claude/skills/ai-deslop/SKILL.md` for all prose: chat replies, docs, commits, PR descriptions, code comments.
 - **mcp-api-integration** — Figma and Asana connection/API mechanics, including tool discovery and node-id parsing. Follow the project workflow above for ticket lifecycle, authorized comments and screenshot requirements.
 - **playwright-repro** — any browser bug or UI verification. Reproduce in a script before diagnosing, re-run the same script to prove the fix.
 - **d3-charts** — read before writing D3 chart code.
