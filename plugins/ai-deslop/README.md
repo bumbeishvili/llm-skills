@@ -10,10 +10,11 @@ In Claude Code, install the plugin. It then works in every project on the comput
 claude plugin marketplace add bumbeishvili/llm-skills && claude plugin install ai-deslop@llm-skills
 ```
 
-The plugin has three hooks:
+The plugin has four hooks:
 
 - **At the start of a chat,** Claude gets the main rules and the path to the full ones.
 - **With every message you send,** Claude gets a short reminder. In long chats, a rule that Claude read only once is often broken.
+- **When Claude writes a file,** the new text is checked for long sentences and for habits such as "This is called X". Claude gets a list of the sentences to fix. This covers markdown, text and page files (`.html`, `.svelte`, `.vue`, `.jsx`, `.tsx`, `.astro`). It does not see text inside JavaScript or JSON, or files written with a shell command.
 - **When Claude finishes a reply,** the length is checked, if you set a limit. A reply that is too long is sent back once for a shorter version. You still see the long one above it.
 
 To set a limit, add this to `~/.claude/settings.json`. Code blocks and web addresses do not count:
@@ -22,7 +23,7 @@ To set a limit, add this to `~/.claude/settings.json`. Code blocks and web addre
 { "env": { "AI_DESLOP_MAX_CHARS": "280" } }
 ```
 
-The length check needs Node.
+The two checks need Node.
 
 ### The rules without the hooks
 
