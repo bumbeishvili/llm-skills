@@ -5,7 +5,7 @@ A case study page about a finished web project, for the agency's own site: the c
 ## Install
 
 ```bash
-npx degit bumbeishvili/claude-skills/plugins/case-study/skills/case-study .claude/skills/case-study
+npx degit bumbeishvili/llm-skills/plugins/case-study/skills/case-study .claude/skills/case-study
 mkdir -p .agents/skills && ln -s ../../.claude/skills/case-study .agents/skills/case-study
 ```
 

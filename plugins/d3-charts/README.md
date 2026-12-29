@@ -5,7 +5,7 @@ Reusable D3.js chart convention — responsive, updatable, no duplicate-element 
 ## Install
 
 ```bash
-npx degit bumbeishvili/claude-skills/plugins/d3-charts/skills/d3-charts .claude/skills/d3-charts
+npx degit bumbeishvili/llm-skills/plugins/d3-charts/skills/d3-charts .claude/skills/d3-charts
 mkdir -p .agents/skills && ln -s ../../.claude/skills/d3-charts .agents/skills/d3-charts
 ```
 
@@ -21,4 +21,4 @@ Needs `npx`. The first line installs the skill for Claude Code, the second links
 | `skills/d3-charts/reference/conventions.md` | Full write-up — why each piece exists |
 | `skills/d3-charts/reference/replacements.js` | Cheatsheet: old `.append()` / enter-exit to `_add` |
 
-Part of [claude-skills](../../).
+Part of [llm-skills](../../).

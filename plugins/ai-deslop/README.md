@@ -5,7 +5,7 @@ Rules for writing prose without the AI tells.
 ## Install
 
 ```bash
-npx degit bumbeishvili/claude-skills/plugins/ai-deslop/skills/ai-deslop .claude/skills/ai-deslop
+npx degit bumbeishvili/llm-skills/plugins/ai-deslop/skills/ai-deslop .claude/skills/ai-deslop
 mkdir -p .agents/skills && ln -s ../../.claude/skills/ai-deslop .agents/skills/ai-deslop
 ```
 
@@ -41,4 +41,4 @@ Literal phrasing and examples: Anthropic's [Fable 5.1 prompting guide](https://p
 
 Model-facing rules: prompt format affects instruction-following ([paper](https://arxiv.org/abs/2411.10541)), prohibitions are followed unreliably ([unite.ai](https://www.unite.ai/if-you-tell-ai-not-to-do-something-its-more-likely-to-do-it/), [Swimm](https://swimm.io/blog/understanding-llms-and-negation)), conflicting instructions resolve unpredictably ([ConInstruct](https://arxiv.org/pdf/2511.14342)), agents trust docs over source ([Codified Context](https://arxiv.org/html/2602.20478v1)).
 
-Part of [claude-skills](../../).
+Part of [llm-skills](../../).

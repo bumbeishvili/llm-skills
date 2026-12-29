@@ -5,7 +5,7 @@ Narrated explainer and guide videos of a web app, voiced locally with Kokoro 82M
 ## Install
 
 ```bash
-npx degit bumbeishvili/claude-skills/plugins/explainer-video/skills/explainer-video .claude/skills/explainer-video
+npx degit bumbeishvili/llm-skills/plugins/explainer-video/skills/explainer-video .claude/skills/explainer-video
 mkdir -p .agents/skills && ln -s ../../.claude/skills/explainer-video .agents/skills/explainer-video
 ```
 
@@ -39,4 +39,4 @@ The kit films the real app with a cursor that clicks, types, drags and selects, 
 
 A two-minute video takes about 5 minutes to record and 1–3 to build, and comes out at 5–8 MB.
 
-Part of [claude-skills](../../).
+Part of [llm-skills](../../).

@@ -5,7 +5,7 @@ Fill a project handover Google Doc from the codebase and its hosting — gather 
 ## Install
 
 ```bash
-npx degit bumbeishvili/claude-skills/plugins/project-handover/skills/project-handover .claude/skills/project-handover
+npx degit bumbeishvili/llm-skills/plugins/project-handover/skills/project-handover .claude/skills/project-handover
 mkdir -p .agents/skills && ln -s ../../.claude/skills/project-handover .agents/skills/project-handover
 ```
 
@@ -31,4 +31,4 @@ The Docs side has no API here, so a headed Chrome stays open in the background w
 
 `skills/project-handover/SKILL.md` has the workflow and the writing rules; `playbook.md` has the fact-gathering commands, the field checklist and the key sequences.
 
-Part of [claude-skills](../../).
+Part of [llm-skills](../../).

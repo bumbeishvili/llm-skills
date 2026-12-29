@@ -5,7 +5,7 @@ Fix web bugs with throwaway Playwright scripts — reproduce first, measure agai
 ## Install
 
 ```bash
-npx degit bumbeishvili/claude-skills/plugins/playwright-repro/skills/playwright-repro .claude/skills/playwright-repro
+npx degit bumbeishvili/llm-skills/plugins/playwright-repro/skills/playwright-repro .claude/skills/playwright-repro
 mkdir -p .agents/skills && ln -s ../../.claude/skills/playwright-repro .agents/skills/playwright-repro
 ```
 
@@ -29,4 +29,4 @@ The loop, the four rules and the practices are in `skills/playwright-repro/SKILL
 
 A batch of bugs ends with `_raw/report.md`, with one item per piece of feedback. Each item includes the feedback verbatim and full viewport before/after images with red rectangles and captions below. The template captures these without altering the app layout. Include distinct affected views such as tables; phone checks depend on the change. Notes stay empty unless the reader needs information the images cannot show.
 
-Part of [claude-skills](../../).
+Part of [llm-skills](../../).

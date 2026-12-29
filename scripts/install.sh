@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Install the claude-skills setup into the current project, straight from GitHub.
+# Install the llm-skills setup into the current project, straight from GitHub.
 #
-#   curl -fsSL https://raw.githubusercontent.com/bumbeishvili/claude-skills/main/scripts/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/bumbeishvili/llm-skills/main/scripts/install.sh | bash
 #
 # Writes, into the directory you run it from:
 #   AGENTS.md                     the shared instructions, which Codex (ChatGPT) reads directly
@@ -16,7 +16,7 @@
 
 set -euo pipefail
 
-REPO="${REPO:-bumbeishvili/claude-skills}"
+REPO="${REPO:-bumbeishvili/llm-skills}"
 BRANCH="${BRANCH:-main}"
 RAW="${RAW:-https://raw.githubusercontent.com/$REPO/$BRANCH}"
 SKILLS="accessibility-audit ai-deslop case-study d3-charts data-debug explainer-video light-cms mcp-api-integration playwright-repro project-handover"

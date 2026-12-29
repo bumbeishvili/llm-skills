@@ -1,9 +1,9 @@
-# claude-skills
+# llm-skills
 
 Agent skills for [Claude Code](https://code.claude.com) and for [Codex](https://learn.chatgpt.com/docs/build-skills), the coding agent in ChatGPT. Install all of them, plus the shared instructions in `AGENTS.md` and Claude Code's `settings.local.json`, into the current project:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/bumbeishvili/claude-skills/main/scripts/install.sh | FORCE=1 bash
+curl -fsSL https://raw.githubusercontent.com/bumbeishvili/llm-skills/main/scripts/install.sh | FORCE=1 bash
 ```
 
 Existing files are kept; `| FORCE=1 bash` replaces them, with backups. `settings.local.json` grants `Bash(*)`.
@@ -29,7 +29,7 @@ mkdir -p .agents/skills && ln -s ../../.claude/skills/<skill> .agents/skills/<sk
 D3.js chart convention — responsive, updatable, no duplicate-element re-render bug.
 
 ```bash
-npx degit bumbeishvili/claude-skills/plugins/d3-charts/skills/d3-charts .claude/skills/d3-charts
+npx degit bumbeishvili/llm-skills/plugins/d3-charts/skills/d3-charts .claude/skills/d3-charts
 ```
 
 ---
@@ -39,7 +39,7 @@ npx degit bumbeishvili/claude-skills/plugins/d3-charts/skills/d3-charts .claude/
 Git-backed CMS for SvelteKit + Vercel. No database.
 
 ```bash
-npx degit bumbeishvili/claude-skills/plugins/light-cms/skills/light-cms .claude/skills/light-cms
+npx degit bumbeishvili/llm-skills/plugins/light-cms/skills/light-cms .claude/skills/light-cms
 ```
 
 ---
@@ -49,7 +49,7 @@ npx degit bumbeishvili/claude-skills/plugins/light-cms/skills/light-cms .claude/
 Fix web bugs with throwaway Playwright scripts — reproduce first, measure against ground truth, then prove the fix.
 
 ```bash
-npx degit bumbeishvili/claude-skills/plugins/playwright-repro/skills/playwright-repro .claude/skills/playwright-repro
+npx degit bumbeishvili/llm-skills/plugins/playwright-repro/skills/playwright-repro .claude/skills/playwright-repro
 ```
 
 ---
@@ -59,7 +59,7 @@ npx degit bumbeishvili/claude-skills/plugins/playwright-repro/skills/playwright-
 Strip the AI tells from prose — numbers you measured, claims a reader can check. Separate rules for human-facing writing and for files a model reads.
 
 ```bash
-npx degit bumbeishvili/claude-skills/plugins/ai-deslop/skills/ai-deslop .claude/skills/ai-deslop
+npx degit bumbeishvili/llm-skills/plugins/ai-deslop/skills/ai-deslop .claude/skills/ai-deslop
 ```
 
 Style applies to every task, so description matching never loads this skill. To apply it to every reply, add a line to `AGENTS.md` pointing at `.claude/skills/ai-deslop/SKILL.md`; its [README](plugins/ai-deslop/README.md) has the wording. For claude.ai chat, paste [`claude-ai-style.md`](plugins/ai-deslop/claude-ai-style.md) into a custom style.
@@ -71,7 +71,7 @@ Style applies to every task, so description matching never loads this skill. To 
 Working rules for Figma and Asana over MCP and REST. Create tickets before feature work, follow the project's completion workflow, and attach before/after evidence. Connections act as you, so text comments require authorization.
 
 ```bash
-npx degit bumbeishvili/claude-skills/plugins/mcp-api-integration/skills/mcp-api-integration .claude/skills/mcp-api-integration
+npx degit bumbeishvili/llm-skills/plugins/mcp-api-integration/skills/mcp-api-integration .claude/skills/mcp-api-integration
 ```
 
 ---
@@ -81,7 +81,7 @@ npx degit bumbeishvili/claude-skills/plugins/mcp-api-integration/skills/mcp-api-
 Check a page's numbers against their source. Tag each figure with a `data-calc` explanation in plain words, then add `#debug` to the URL to read it back in the browser.
 
 ```bash
-npx degit bumbeishvili/claude-skills/plugins/data-debug/skills/data-debug .claude/skills/data-debug
+npx degit bumbeishvili/llm-skills/plugins/data-debug/skills/data-debug .claude/skills/data-debug
 ```
 
 ---
@@ -91,7 +91,7 @@ npx degit bumbeishvili/claude-skills/plugins/data-debug/skills/data-debug .claud
 Fill a project handover Google Doc from the codebase and its hosting — facts from git, the manifest and the hosting CLI, `TBC` where nothing supports a claim, then filled and formatted through the user's own signed-in Chrome.
 
 ```bash
-npx degit bumbeishvili/claude-skills/plugins/project-handover/skills/project-handover .claude/skills/project-handover
+npx degit bumbeishvili/llm-skills/plugins/project-handover/skills/project-handover .claude/skills/project-handover
 ```
 
 ---
@@ -101,7 +101,7 @@ npx degit bumbeishvili/claude-skills/plugins/project-handover/skills/project-han
 Narrated explainer and guide videos of a web app: a cursor driving the real UI, camera zooms, marks drawn on the word that names them, captions, chapters and diagram scenes, voiced locally with Kokoro or, by choice, with ElevenLabs. 1080p, web-sized MP4 with a cover card and the producer's credit, plus a transcript, an embed page, a click-through walkthrough and a PDF guide. Each line is checked against stills taken as its words are spoken.
 
 ```bash
-npx degit bumbeishvili/claude-skills/plugins/explainer-video/skills/explainer-video .claude/skills/explainer-video
+npx degit bumbeishvili/llm-skills/plugins/explainer-video/skills/explainer-video .claude/skills/explainer-video
 ```
 
 The voice installs once per machine with `bash .claude/skills/explainer-video/setup.sh` (Apple Silicon Mac); the skill checks for it first.
@@ -113,7 +113,7 @@ The voice installs once per machine with `bash .claude/skills/explainer-video/se
 Audit and fix a web app against WCAG 2.2 AA the way a review team tests it: rule engines, a measured keyboard walk, key probes for widgets, a virtual screen reader, contrast, zoom and reflow on every page state; then narrated headed walkthroughs, real VoiceOver, fix recipes, regression tests and a conformance report.
 
 ```bash
-npx degit bumbeishvili/claude-skills/plugins/accessibility-audit/skills/accessibility-audit .claude/skills/accessibility-audit
+npx degit bumbeishvili/llm-skills/plugins/accessibility-audit/skills/accessibility-audit .claude/skills/accessibility-audit
 ```
 
 The tools install once per machine with `bash .claude/skills/accessibility-audit/setup.sh`; the skill checks for them first.
@@ -125,7 +125,7 @@ The tools install once per machine with `bash .claude/skills/accessibility-audit
 A case study page about a finished web project for the agency's own site: copy drafted from the repository, looping recordings of the live product inside laptop and phone frames, and a local HTML preview in the site's own look before anything goes into WordPress.
 
 ```bash
-npx degit bumbeishvili/claude-skills/plugins/case-study/skills/case-study .claude/skills/case-study
+npx degit bumbeishvili/llm-skills/plugins/case-study/skills/case-study .claude/skills/case-study
 ```
 
 The recorder needs an ffmpeg with H.264: set `FFMPEG`, or install explainer-video, whose setup brings one.
@@ -137,6 +137,6 @@ The recorder needs an ffmpeg with H.264: set `FFMPEG`, or install explainer-vide
 The repo is also a plugin marketplace, and both agents read the same `.claude-plugin/marketplace.json`. A plugin installed this way is available in every project on the machine, where the installer above writes into one.
 
 ```bash
-claude plugin marketplace add bumbeishvili/claude-skills && claude plugin install d3-charts@claude-skills
-codex plugin marketplace add bumbeishvili/claude-skills && codex plugin add d3-charts@claude-skills
+claude plugin marketplace add bumbeishvili/llm-skills && claude plugin install d3-charts@llm-skills
+codex plugin marketplace add bumbeishvili/llm-skills && codex plugin add d3-charts@llm-skills
 ```

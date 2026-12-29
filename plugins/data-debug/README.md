@@ -17,7 +17,7 @@ Figure = repeat customers ÷ all customers = 412 ÷ 1,630 = 25.3%"
 ## Install
 
 ```bash
-npx degit bumbeishvili/claude-skills/plugins/data-debug/skills/data-debug .claude/skills/data-debug
+npx degit bumbeishvili/llm-skills/plugins/data-debug/skills/data-debug .claude/skills/data-debug
 mkdir -p .agents/skills && ln -s ../../.claude/skills/data-debug .agents/skills/data-debug
 ```
 
@@ -27,4 +27,4 @@ Needs `npx`. The first line installs the skill for Claude Code, the second links
 
 `skills/data-debug/SKILL.md` has the rules for writing an explanation, what gets a badge, how to keep the explanations in one module, how the card is laid out and scrolls, and how to keep a hover card open while its figures are inspected. Two overlays read the attributes and draw the same card: `data-debug-overlay.js`, zero-dependency and framework-agnostic, and `DataDebugOverlay.svelte` for SvelteKit + Tailwind. `check-explanations.cjs` opens every address of a running app, collects its explanations into one file to read against the source, and flags broken or shortened ones; it needs Playwright. `#debug` on, Esc off.
 
-Part of [claude-skills](../../).
+Part of [llm-skills](../../).

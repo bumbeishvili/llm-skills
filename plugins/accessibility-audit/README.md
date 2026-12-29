@@ -6,7 +6,7 @@ each fix.
 ## Install
 
 ```bash
-npx degit bumbeishvili/claude-skills/plugins/accessibility-audit/skills/accessibility-audit .claude/skills/accessibility-audit
+npx degit bumbeishvili/llm-skills/plugins/accessibility-audit/skills/accessibility-audit .claude/skills/accessibility-audit
 mkdir -p .agents/skills && ln -s ../../.claude/skills/accessibility-audit .agents/skills/accessibility-audit
 ```
 
@@ -55,4 +55,4 @@ clean.
 
 A state takes 40 seconds to a few minutes to audit, growing with its Tab stops: a page with 104 stops took 200 s.
 
-Part of [claude-skills](../../).
+Part of [llm-skills](../../).

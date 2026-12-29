@@ -5,7 +5,7 @@ Working rules for Figma and Asana, over both MCP and REST.
 ## Install
 
 ```bash
-npx degit bumbeishvili/claude-skills/plugins/mcp-api-integration/skills/mcp-api-integration .claude/skills/mcp-api-integration
+npx degit bumbeishvili/llm-skills/plugins/mcp-api-integration/skills/mcp-api-integration .claude/skills/mcp-api-integration
 mkdir -p .agents/skills && ln -sfn ../../.claude/skills/mcp-api-integration .agents/skills/mcp-api-integration
 ```
 
@@ -34,4 +34,4 @@ Rules in `skills/mcp-api-integration/SKILL.md`, recipes in `playbook.md`.
 
 `figma-client.ts`, `figma_client.py` and `asana_client.py` are dependency-free REST clients. Run any of them with no arguments to check a token. `asana_client.py` also creates tickets, attaches images and moves a task while keeping its column in number order.
 
-Part of [claude-skills](../../).
+Part of [llm-skills](../../).

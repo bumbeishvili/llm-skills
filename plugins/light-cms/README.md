@@ -5,7 +5,7 @@ Git-backed CMS for SvelteKit + Vercel. No database. Use for a requested Git-back
 ## Install
 
 ```bash
-npx degit bumbeishvili/claude-skills/plugins/light-cms/skills/light-cms .claude/skills/light-cms
+npx degit bumbeishvili/llm-skills/plugins/light-cms/skills/light-cms .claude/skills/light-cms
 mkdir -p .agents/skills && ln -s ../../.claude/skills/light-cms .agents/skills/light-cms
 ```
 
@@ -18,4 +18,4 @@ Needs `npx`. The first line installs the skill for Claude Code, the second links
 | `skills/light-cms/SKILL.md` | The map: two cardinal rules, build order, the gotchas |
 | `skills/light-cms/playbook.md` | The territory: copy-ready code for every module, lessons learned, verify checklist |
 
-Part of [claude-skills](../../).
+Part of [llm-skills](../../).
